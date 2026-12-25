@@ -46,7 +46,7 @@ export const TodolistItem = ({
 
 
 
-    const listItem = tasks.length == 0 ? 'Тасок нет' : tasks.map(t => {
+    const listItem = tasks.map(t => {
         const deleteTaskHandler = () => {
             deleteTask(t.id, todolist.id)
         }
@@ -57,7 +57,7 @@ export const TodolistItem = ({
             changeTaskTitle(todolistId, t.id, title)
         }
         return (
-            <ListItem key={todolistId}  sx={getListItemSx(t.isDone)}>
+            <ListItem key={t.id}  sx={getListItemSx(t.isDone)}>
                 <div>
                     <Checkbox checked={t.isDone}
                               onChange={changeTaskStatusHandler}/>
